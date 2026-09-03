@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
   
-
 import { motion } from "motion/react";
 import React, { useEffect, useRef } from "react";
 import { Code2, Server, Layout, Database, Cloud, Sparkles, GitBranch } from "lucide-react";
@@ -33,6 +32,7 @@ const SKILL_GROUPS = [
   { name: "Cloud & DevOps", Icon: Cloud, items: ["Microsoft Azure", "Docker", "Kubernetes", "Azure DevOps", "CI/CD Pipelines", "ELK Stack", "Grafana"] },
   { name: "AI & Machine Learning", Icon: Sparkles, items: ["RAG Pipelines", "LangChain", "OpenAI & Gemini APIs", "Azure Cognitive Services", "Chroma", "pgvector", "Agentic Coding (Cursor, Codex, Claude)", "PyTorch", "TensorFlow", "Hugging Face Transformers", "OpenCV"] },
   { name: "Parsing & Workflow Engines", Icon: GitBranch, items: ["Nearley.js", "Moo", "Domain Specific Languages", "Rule Engines"] }
+
 ];
 
 const EXPERIENCE = [
