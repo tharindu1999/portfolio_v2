@@ -5,7 +5,7 @@
   
 import { motion } from "motion/react";
 import React, { useEffect, useRef } from "react";
-import { Code2, Server, Layout, Database, Cloud, Sparkles, GitBranch } from "lucide-react";
+import { Code2, Server, Layout, Database, Cloud, Sparkles, GitBranch, ShieldCheck } from "lucide-react";
 import {
   Button,
   Magnetic,
@@ -21,32 +21,46 @@ const ACCENT_RGB = "255, 78, 0";
 
 const MARQUEE_ITEMS = [
   "C#", "TypeScript", "React.js", "ASP.NET Core", "Python", "Azure", "Kubernetes",
-  "Docker", "LangChain", "RAG Pipelines", "PostgreSQL", "RabbitMQ", "Redis", "GraphQL"
+  "Docker", "LangChain", "RAG Pipelines", "MCP", "Azure OpenAI", "OpenTelemetry",
+  "PostgreSQL", "RabbitMQ", "Redis", "GraphQL"
 ];
 
 const SKILL_GROUPS = [
   { name: "Languages", Icon: Code2, items: ["C#", "TypeScript", "JavaScript", "Python"] },
-  { name: "Backend Development", Icon: Server, items: ["ASP.NET Core (Web API, Identity)", "Entity Framework Core", "Node.js", "REST", "GraphQL"] },
-  { name: "Frontend Development", Icon: Layout, items: ["React.js", "Tailwind CSS", "Ant Design", "Nx Workspace (Micro Frontends)"] },
+  { name: "Backend Development", Icon: Server, items: ["ASP.NET Core Web API", "Entity Framework Core", "Node.js", "REST", "GraphQL"] },
+  { name: "Identity & Access", Icon: ShieldCheck, items: ["IdentityServer4", "ASP.NET Identity", "OAuth 2.0", "OpenID Connect", "JWT", "RBAC", "ABAC"] },
+  { name: "Frontend Development", Icon: Layout, items: ["React.js", "Nx Workspace", "Module Federation", "Micro Frontends", "Tailwind CSS", "Ant Design", "Redux Toolkit", "React Query"] },
   { name: "Databases & Messaging", Icon: Database, items: ["PostgreSQL", "SQL Server", "MongoDB", "Redis", "RabbitMQ"] },
-  { name: "Cloud & DevOps", Icon: Cloud, items: ["Microsoft Azure", "Docker", "Kubernetes", "Azure DevOps", "CI/CD Pipelines", "ELK Stack", "Grafana"] },
-  { name: "AI & Machine Learning", Icon: Sparkles, items: ["RAG Pipelines", "LangChain", "OpenAI & Gemini APIs", "Azure Cognitive Services", "Chroma", "pgvector", "Agentic Coding (Cursor, Codex, Claude)", "PyTorch", "TensorFlow", "Hugging Face Transformers", "OpenCV"] },
+  { name: "Cloud & DevOps", Icon: Cloud, items: ["Microsoft Azure", "Kubernetes", "Docker", "Azure DevOps", "GitHub Actions", "CI/CD Pipelines", "ELK Stack", "Grafana", "OpenTelemetry"] },
+  { name: "AI & Machine Learning", Icon: Sparkles, items: ["RAG Pipelines", "LangChain", "Model Context Protocol (MCP)", "OpenAI", "Gemini", "Azure OpenAI", "Azure Cognitive Services", "Chroma", "pgvector", "Model Fine Tuning", "PyTorch", "Hugging Face", "OpenCV", "AI Assisted Development"] },
   { name: "Parsing & Workflow Engines", Icon: GitBranch, items: ["Nearley.js", "Moo", "Domain Specific Languages", "Rule Engines"] }
 
 ];
 
 const EXPERIENCE = [
   {
+    role: "Senior Software Engineer",
+    company: "Millennium IT ESP",
+    period: "Jul 2026 – Present",
+    points: [
+      "Modernized enterprise systems with Model Context Protocol (MCP) based integration patterns, enabling secure LLM driven access to internal services and documents through Azure OpenAI.",
+      "Strengthened security architecture for banking and other high security environments by reviewing VAPT findings and remediating vulnerabilities.",
+      "Applied secure design across the application, API, identity and infrastructure layers while keeping enterprise access controls intact."
+    ]
+  },
+  {
     role: "Software Engineer",
     company: "Millennium IT ESP",
-    period: "2024 – Present",
+    period: "2024 – Jun 2026",
     points: [
       "Migrated platform authorization from RBAC to ABAC for finer grained permissions across services.",
+      "Implemented observability for distributed services with OpenTelemetry, Grafana and centralized logging.",
+      "Delivered centralized enterprise authentication and secure user management with IdentityServer4 and ASP.NET Identity.",
       "Deployed and operated containerized microservices on Docker & Kubernetes in Azure.",
-      "Built production RAG chatbot solutions with Python, LangChain, Node.js and vector databases.",
-      "Led R&D on cloud native AI: real time speech to text with speaker diarization on Azure Cognitive Services.",
       "Implemented async inter service messaging with RabbitMQ, caching and sessions with Redis.",
-      "Configured Identity Server 4 for secure token management and centralized authentication."
+      "Designed and tuned relational (SQL Server, PostgreSQL) and NoSQL (MongoDB) databases for performance.",
+      "Built production RAG chatbot solutions with Python, LangChain, Node.js and vector databases.",
+      "Led R&D on cloud native AI: real time speech to text with speaker diarization on Azure Cognitive Services."
     ]
   },
   {
@@ -55,6 +69,7 @@ const EXPERIENCE = [
     period: "2023 – 2024",
     points: [
       "Built responsive micro frontend apps with React.js, TypeScript and Nx Workspace.",
+      "Designed accessible, cross device UI components with Tailwind CSS and Ant Design.",
       "Developed RESTful Web APIs in ASP.NET Core with EF Core and LINQ.",
       "Integrated GraphQL APIs to streamline client–server communication.",
       "Engineered a Node.js tokenizer & rule engine (Nearley.js, Moo) parsing DSLs at low latency."
@@ -72,24 +87,25 @@ const EXPERIENCE = [
   }
 ];
 
-const HERO_ROLES = ["Full Stack Software Engineer", "Cloud Native Developer", "RAG & LLM Builder"];
+const HERO_ROLES = ["Senior Software Engineer"];
 
 type TermLine = { t?: string; c?: string; json?: boolean; progress?: boolean };
 
 const TERMINAL_LINES: TermLine[] = [
   { t: "$ whoami" },
-  { t: "tharindu, full stack software engineer", c: "rgba(255,255,255,.8)" },
+  { t: "tharindu, senior software engineer", c: "rgba(255,255,255,.8)" },
   { t: "$ cat stack.json" },
   { t: '{ "languages": ["C#", "TypeScript", "Python"],', json: true },
   { t: '  "backend": ["ASP.NET Core", "Node.js", "GraphQL"],', json: true },
   { t: '  "frontend": ["React", "Tailwind", "Nx"],', json: true },
   { t: '  "data": ["PostgreSQL", "MongoDB", "Redis", "RabbitMQ"],', json: true },
   { t: '  "cloud": ["Azure", "Docker", "Kubernetes"],', json: true },
-  { t: '  "ai": ["LangChain", "RAG", "pgvector", "ViT"] }', json: true },
+  { t: '  "identity": ["IdentityServer4", "OAuth2", "ABAC"],', json: true },
+  { t: '  "ai": ["LangChain", "RAG", "MCP", "pgvector", "ViT"] }', json: true },
   { t: "$ ./deploy --production" },
   { t: "→ building image · pushing to registry · rolling out", c: "rgba(255,255,255,.5)" },
   { progress: true },
-  { t: "✔ 3+ years shipping in production", c: "#7ee787" }
+  { t: "✔ 4+ years shipping in production", c: "#7ee787" }
 ];
 
 /** Prompt/JSON syntax highlighting for a finished terminal line; null = plain text. */
@@ -204,7 +220,7 @@ const CursorGlow = () => {
   );
 };
 
-/** Looping type/delete cycle through the hero role titles. */
+/** Types out the hero role title; cycles type/delete only when there is more than one. */
 const RoleTyper = () => {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -218,7 +234,10 @@ const RoleTyper = () => {
       if (!deleting) {
         ci++;
         el.textContent = " " + role.slice(0, ci);
-        if (ci === role.length) { deleting = true; timer = window.setTimeout(step, 1800); return; }
+        if (ci === role.length) {
+          if (HERO_ROLES.length === 1) return;
+          deleting = true; timer = window.setTimeout(step, 1800); return;
+        }
         timer = window.setTimeout(step, 55);
       } else {
         ci--;
@@ -326,7 +345,7 @@ const Terminal = () => {
       <div
         ref={ref}
         className="term-body relative px-6 py-5 font-mono text-sm overflow-hidden text-white/75"
-        style={{ lineHeight: 1.9, height: 400, whiteSpace: "pre" }}
+        style={{ lineHeight: 1.9, height: 440, whiteSpace: "pre" }}
       />
     </div>
   );
@@ -368,7 +387,7 @@ export default function App() {
         <div className="max-w-[1160px] mx-auto flex items-center justify-between px-6 md:px-8 py-3.5">
           <a href="#top" className="text-white font-bold tracking-tighter text-lg no-underline">
             TJ<span className="text-accent">.</span>
-            <span className="text-accent font-serif italic font-normal text-[15px] ml-2 hidden sm:inline">software engineer</span>
+            <span className="text-accent font-serif italic font-normal text-[15px] ml-2 hidden sm:inline">senior software engineer</span>
           </a>
           <div className="flex items-center gap-4 md:gap-6">
             <div className="hidden md:flex items-center gap-6">
@@ -426,8 +445,8 @@ export default function App() {
                 />
               </p>
               <p className="text-white/60 text-[17px] leading-[1.7] max-w-[540px] mt-5 text-justify">
-                3+ years building enterprise systems end to end  from React micro frontends to .NET microservices
-                on Azure &amp; Kubernetes.
+                4+ years building enterprise systems end to end, from React micro frontends to .NET microservices
+                on Azure &amp; Kubernetes, now focused on secure LLM integrations and AI enabled workflows.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mt-9">
                 <Magnetic className="w-full sm:w-auto">
@@ -471,7 +490,7 @@ export default function App() {
                 ● open to work
               </div>
               <div className="glass absolute -right-10 top-1/3 rounded-[14px] px-4 py-2.5 font-mono text-[13px]">
-                <span className="text-accent">3+</span> <span className="text-white/60">yrs exp</span>
+                <span className="text-accent">4+</span> <span className="text-white/60">yrs exp</span>
               </div>
             </div>
           </div>
@@ -501,17 +520,19 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 mt-2 items-start">
             <Reveal>
               <p className="text-white/70 text-[17px] leading-[1.8] text-justify">
-                <span className="text-accent">Full stack software engineer</span> with over three years of
-                experience building and scaling enterprise applications end to end, from React micro frontends to
-                .NET microservices running on Azure and Kubernetes.
+                <span className="text-accent">Senior software engineer</span> with 4+ years of experience
+                building and scaling enterprise applications end to end, from React micro frontends to .NET
+                microservices running on Azure and Kubernetes.
               </p>
               <p className="text-white/70 text-[17px] leading-[1.8] mt-5 text-justify">
                 Increasingly focused on <span className="font-serif italic text-accent">applied AI</span>, with
-                hands on delivery of production RAG chatbots, LLM integrations, and AI assisted engineering workflows.
+                hands on experience delivering secure LLM integrations, AI enabled enterprise workflows and
+                intelligent application capabilities, alongside security hardening for banking and other high
+                security environments.
               </p>
               <div className="flex gap-8 mt-9">
                 <div>
-                  <p className="text-4xl font-extrabold text-white tracking-tighter">3+</p>
+                  <p className="text-4xl font-extrabold text-white tracking-tighter">4+</p>
                   <p className="text-white/40 text-xs uppercase tracking-[0.14em] mt-1">Years experience</p>
                 </div>
                 <div>
@@ -654,7 +675,7 @@ export default function App() {
             <p className="text-accent font-serif italic text-2xl mb-4">Have a project in mind?</p>
             <GradientHeading size="lg" as="h2">LET’S BUILD SOMETHING</GradientHeading>
             <p className="text-white/50 text-[17px] mt-6 mx-auto max-w-[520px] leading-[1.7]">
-              Open to software engineering roles. Kalutara, Sri Lanka, remote friendly.
+              Open to senior software engineering roles in Sri Lanka, or remote with teams anywhere.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
               <Magnetic className="w-full sm:w-auto">
